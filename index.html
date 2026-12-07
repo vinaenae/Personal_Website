@@ -7,11 +7,11 @@
     <title>Vinay Devarakonda - Software Engineer & ML Researcher</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --ink: #1c2b1f;
-            --cream: #f0e2a8;
+            --cream: #f6f4ef;
             --card: #fffdf6;
             --court: #3eae45;
             --court-deep: #1f8a32;
@@ -19,7 +19,7 @@
             --clay: #f07a3a;
             --sky: #8fd4ff;
             --sky-deep: #5eb8f0;
-            --shadow: 5px 5px 0 var(--ink);
+            --shadow: 0 1px 2px rgba(28, 43, 31, 0.04), 0 10px 28px rgba(28, 43, 31, 0.05);
         }
 
         * {
@@ -33,10 +33,10 @@
         }
 
         body {
-            font-family: 'Nunito', sans-serif;
+            font-family: 'Source Sans 3', sans-serif;
             color: var(--ink);
             background: var(--cream);
-            line-height: 1.6;
+            line-height: 1.65;
             overflow-x: hidden;
         }
 
@@ -47,8 +47,8 @@
             z-index: 1;
         }
 
-        h1, h2, h3, .logo, .btn, .skill-tag, .job-period, .project-tech {
-            font-family: 'Fredoka', sans-serif;
+        h1, h2, h3, .logo, .btn, .skill-tag, .job-period, .project-tech, .menu-toggle, .toggle-btn, .subtitle {
+            font-family: 'Source Sans 3', sans-serif;
         }
 
         a:focus-visible,
@@ -61,8 +61,8 @@
             position: sticky;
             top: 0;
             z-index: 20;
-            background: var(--ball);
-            border-bottom: 4px solid var(--ink);
+            background: #fffcf8;
+            border-bottom: 1px solid #e4dfd4;
         }
 
         nav .container {
@@ -77,29 +77,24 @@
             display: flex;
             align-items: center;
             gap: 0.6rem;
-            font-size: 1.4rem;
-            font-weight: 700;
+            font-size: 1.15rem;
+            font-weight: 650;
+            letter-spacing: 0.04em;
             color: var(--ink);
             text-decoration: none;
         }
 
-        .logo-ball {
-            width: 36px;
-            height: 36px;
-            flex: none;
-        }
-
         .menu-toggle {
             display: none;
-            border: 3px solid var(--ink);
-            background: var(--card);
+            border: 1px solid #d9d3c7;
+            background: #fff;
             color: var(--ink);
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1rem;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.95rem;
             font-weight: 600;
-            border-radius: 999px;
-            padding: 0.4rem 0.9rem;
-            box-shadow: 3px 3px 0 var(--ink);
+            border-radius: 8px;
+            padding: 0.4rem 0.85rem;
+            box-shadow: none;
             cursor: pointer;
         }
 
@@ -114,23 +109,22 @@
         .nav-links a {
             color: var(--ink);
             text-decoration: none;
-            font-weight: 800;
-            padding: 0.35rem 0.75rem;
-            border-radius: 999px;
-            border: 3px solid transparent;
+            font-weight: 600;
+            padding: 0.35rem 0.7rem;
+            border-radius: 8px;
+            border: 1px solid transparent;
         }
 
         .nav-links a:hover {
-            background: var(--card);
-            border-color: var(--ink);
+            background: #f3f0e8;
         }
 
         .hero {
             position: relative;
             display: flex;
             flex-direction: column;
-            padding: 3.5rem 0 0;
-            background: linear-gradient(#8fd4ff, #d7f3ff);
+            padding: 3.25rem 0 0;
+            background: #f6f4ef;
             border-bottom: 4px solid var(--ink);
             overflow: hidden;
         }
@@ -175,34 +169,36 @@
             height: 100%;
             object-fit: cover;
             object-position: center 18%;
-            border-radius: 28px;
-            border: 4px solid var(--ink);
-            box-shadow: 6px 6px 0 var(--ink);
+            border-radius: 16px;
+            border: 1px solid #e4dfd4;
+            box-shadow: 0 12px 32px rgba(28, 43, 31, 0.1);
             background: #fff;
         }
 
         .hero h1 {
-            font-size: clamp(2.4rem, 6vw, 5.4rem);
-            line-height: 0.95;
-            letter-spacing: -0.03em;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 650;
+            line-height: 1.02;
+            letter-spacing: -0.035em;
             margin-bottom: 0;
-            text-shadow: 4px 4px 0 #fff;
         }
 
         .subtitle {
-            font-family: 'Fredoka', sans-serif;
-            font-size: clamp(1.15rem, 2vw, 1.5rem);
-            font-weight: 600;
-            margin-top: 0.85rem;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+            font-weight: 500;
+            color: #3e4d43;
+            letter-spacing: 0.01em;
+            margin-top: 0.7rem;
             margin-bottom: 0;
         }
 
         .description {
-            font-size: 1.12rem;
+            font-size: 1.08rem;
             max-width: 640px;
-            background: var(--card);
-            border: 3px solid var(--ink);
-            border-radius: 22px;
+            background: #fff;
+            border: 1px solid #e4dfd4;
+            border-radius: 14px;
             padding: 1rem 1.1rem;
             box-shadow: var(--shadow);
         }
@@ -219,24 +215,28 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            color: var(--ink);
-            background: var(--ball);
-            border: 3px solid var(--ink);
-            border-radius: 999px;
-            padding: 0.7rem 1.2rem;
-            font-size: 1.05rem;
+            color: #fff;
+            background: var(--ink);
+            border: 1px solid var(--ink);
+            border-radius: 8px;
+            padding: 0.65rem 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
-            box-shadow: 4px 4px 0 var(--ink);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            box-shadow: none;
+            transition: background 0.15s ease, color 0.15s ease;
         }
 
         .btn:hover {
-            transform: translate(-2px, -2px);
-            box-shadow: 6px 6px 0 var(--ink);
+            background: #2d4034;
         }
 
         .btn-secondary {
-            background: var(--card);
+            background: #fff;
+            color: var(--ink);
+        }
+
+        .btn-secondary:hover {
+            background: #f3f0e8;
         }
 
         .play-court {
@@ -244,7 +244,7 @@
             z-index: 1;
             height: 340px;
             margin-top: 2rem;
-            background: #3eae45;
+            background: #2f8a3c;
             border-top: 4px solid var(--ink);
             overflow: hidden;
             touch-action: none;
@@ -254,6 +254,7 @@
         .court-lines {
             position: absolute;
             inset: 18px 8% 0;
+            background: #1f5fa8;
             border: 6px solid #fff;
             border-bottom: none;
             pointer-events: none;
@@ -342,7 +343,8 @@
         }
 
         .hit-call {
-            font-family: 'Fredoka', sans-serif;
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 600;
             background: var(--card);
             border: 3px solid var(--ink);
             border-radius: 16px;
@@ -356,7 +358,8 @@
         .hit-pop {
             position: absolute;
             z-index: 4;
-            font-family: 'Fredoka', sans-serif;
+            font-family: 'Source Sans 3', sans-serif;
+            font-weight: 600;
             font-size: 1rem;
             line-height: 1.2;
             max-width: 220px;
@@ -404,27 +407,11 @@
         }
 
         h2 {
-            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-size: clamp(1.7rem, 3vw, 2.15rem);
+            font-weight: 650;
+            letter-spacing: -0.02em;
             text-align: center;
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.7rem;
-        }
-
-        h2::before {
-            content: '';
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background:
-                radial-gradient(circle at 30% 50%, transparent 9px, #fff 10px, #fff 13px, transparent 14px),
-                radial-gradient(circle at 70% 50%, transparent 9px, #fff 10px, #fff 13px, transparent 14px),
-                var(--ball);
-            border: 3px solid var(--ink);
-            box-shadow: 3px 3px 0 var(--ink);
-            flex: none;
+            margin-bottom: 1.75rem;
         }
 
         .about-content {
@@ -441,9 +428,9 @@
         .club-card,
         .skill-category,
         .education-card {
-            background: var(--card);
-            border: 3px solid var(--ink);
-            border-radius: 24px;
+            background: #fff;
+            border: 1px solid #e4dfd4;
+            border-radius: 14px;
             box-shadow: var(--shadow);
         }
 
@@ -498,8 +485,7 @@
         .project-card:hover,
         .club-card:hover,
         .skill-category:hover {
-            transform: translate(-3px, -3px);
-            box-shadow: 8px 8px 0 var(--ink);
+            box-shadow: 0 12px 32px rgba(28, 43, 31, 0.08);
         }
 
         .job-header {
@@ -524,8 +510,8 @@
         }
 
         .company {
-            font-weight: 800;
-            margin-top: 0.2rem;
+            font-weight: 650;
+            margin-top: 0.15rem;
         }
 
         .job-period,
@@ -535,10 +521,8 @@
         }
 
         .job-period {
-            background: var(--ball);
-            border: 3px solid var(--ink);
-            border-radius: 999px;
-            padding: 0.2rem 0.7rem;
+            color: #5c6b60;
+            font-weight: 600;
             white-space: nowrap;
         }
 
@@ -552,8 +536,8 @@
         }
 
         .job-card a {
-            color: var(--court-deep);
-            font-weight: 800;
+            color: inherit;
+            font-weight: 650;
         }
 
         .projects-header {
@@ -575,20 +559,21 @@
         }
 
         .toggle-btn {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1rem;
-            background: var(--card);
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.95rem;
+            background: #fff;
             color: var(--ink);
-            border: 3px solid var(--ink);
-            border-radius: 999px;
+            border: 1px solid #d9d3c7;
+            border-radius: 8px;
             padding: 0.45rem 0.9rem;
-            box-shadow: 3px 3px 0 var(--ink);
+            box-shadow: none;
             cursor: pointer;
         }
 
         .toggle-btn.active {
-            background: var(--court);
+            background: var(--ink);
             color: #fff;
+            border-color: var(--ink);
         }
 
         .additional-projects {
@@ -627,17 +612,13 @@
         }
 
         .skill-tag {
-            background: #e9f8d8;
-            border: 3px solid var(--ink);
-            border-radius: 999px;
-            padding: 0.2rem 0.65rem;
-            font-size: 0.92rem;
+            background: #f3f6f1;
+            border: 1px solid #d5ddd4;
+            border-radius: 6px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 600;
         }
-
-        .skill-category:nth-child(2) .skill-tag { background: #fff3b0; }
-        .skill-category:nth-child(3) .skill-tag { background: #d7f1ff; }
-        .skill-category:nth-child(4) .skill-tag { background: #ffe0cf; }
-        .skill-category:nth-child(5) .skill-tag { background: #f3e1ff; }
 
         .contact {
             text-align: center;
@@ -659,28 +640,27 @@
         .contact-link {
             text-decoration: none;
             color: var(--ink);
-            background: var(--card);
-            border: 3px solid var(--ink);
-            border-radius: 999px;
+            background: #fff;
+            border: 1px solid #d9d3c7;
+            border-radius: 8px;
             padding: 0.65rem 1rem;
-            font-weight: 800;
-            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 600;
+            box-shadow: none;
         }
 
         .contact-link:hover {
-            background: var(--ball);
-            transform: translate(-2px, -2px);
+            background: #f3f0e8;
         }
 
         footer {
             position: relative;
             z-index: 1;
-            background: var(--court-deep);
+            background: #1c2b1f;
             color: #fff;
-            border-top: 4px solid var(--ink);
+            border-top: none;
             text-align: center;
             padding: 1.4rem 1rem 1.6rem;
-            font-weight: 800;
+            font-weight: 500;
         }
 
         @media (max-width: 860px) {
@@ -694,8 +674,8 @@
                 top: 76px;
                 left: 0;
                 right: 0;
-                background: var(--ball);
-                border-bottom: 4px solid var(--ink);
+                background: #fffcf8;
+                border-bottom: 1px solid #e4dfd4;
                 flex-direction: column;
                 padding: 0.6rem 1rem 1rem;
             }
@@ -723,7 +703,7 @@
             }
 
             .hero-photo {
-                border-radius: 18px;
+                border-radius: 12px;
             }
 
             .job-header {
@@ -756,14 +736,7 @@
 <body>
     <nav>
         <div class="container">
-            <a class="logo" href="#top">
-                <svg class="logo-ball" viewBox="0 0 64 64" aria-hidden="true">
-                    <circle cx="32" cy="32" r="28" fill="#ffe14a" stroke="#1c2b1f" stroke-width="4"/>
-                    <path d="M14 18c12 8 12 20 0 28" fill="none" stroke="#fff" stroke-width="4"/>
-                    <path d="M50 18c-12 8-12 20 0 28" fill="none" stroke="#fff" stroke-width="4"/>
-                </svg>
-                VD
-            </a>
+            <a class="logo" href="#top">VD</a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
             <ul class="nav-links" id="nav-links">
                 <li><a href="#about">About</a></li>
@@ -1007,34 +980,28 @@
             <h2>Campus Involvement</h2>
             <div class="clubs-grid">
                 <div class="club-card">
-                    <div class="club-icon" aria-hidden="true">📊</div>
                     <h3>Texas Business Analytics Association</h3>
                     <p><strong>Data Analyst</strong> · Exploring the intersection of business strategy and data analytics</p>
                 </div>
                 <div class="club-card">
-                    <div class="club-icon" aria-hidden="true">📈</div>
                     <h3>American Statistical Association</h3>
                     <p><strong>Member</strong> · Engaging with the statistical science community and methodology</p>
                 </div>
                 <div class="club-card">
-                    <div class="club-icon" aria-hidden="true">🔬</div>
                     <h3>Freshman Research Initiative</h3>
                     <p><strong>Researcher</strong> · AI/ML and computational geometry implementations in astronomy</p>
                 </div>
                 <div class="club-card">
-                    <div class="club-icon" aria-hidden="true">🤖</div>
                     <h3>ECLAIR Robotics</h3>
                     <p><strong>Developer</strong> · Building autonomous systems and robotics solutions</p>
                 </div>
                 <div class="club-card">
-                    <div class="club-icon" aria-hidden="true">🧠</div>
                     <h3>Machine Learning &amp; Data Science</h3>
                     <p><strong>Directed Reading Program</strong> · Scientific machine learning research and applications</p>
                 </div>
                 <div class="club-card">
-                    <div class="club-icon" aria-hidden="true">🎾</div>
                     <h3>IM Tennis</h3>
-                    <p><strong>Competitor</strong> · Competitive intramural tennis</p>
+                    <p>UT Austin IM Tennis Champion, Men's Doubles</p>
                 </div>
             </div>
         </div>
@@ -1125,7 +1092,7 @@
 
     <footer>
         <div class="container">
-            <p>© 2026 Vinay Devarakonda · Game, set, match.</p>
+            <p>© 2026 Vinay Devarakonda</p>
         </div>
     </footer>
 
