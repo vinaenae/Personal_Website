@@ -47,7 +47,7 @@
             z-index: 1;
         }
 
-        h1, h2, h3, .logo, .btn, .skill-tag, .job-period, .project-tech, .menu-toggle, .toggle-btn, .subtitle {
+        h1, h2, h3, .logo, .btn, .skill-tag, .job-period, .project-tech, .menu-toggle, .subtitle {
             font-family: 'Source Sans 3', sans-serif;
         }
 
@@ -509,6 +509,41 @@
             color: inherit;
         }
 
+        .title-with-link {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .title-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: 0.02em;
+            color: var(--ink);
+            background: #fff;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            width: 1.35rem;
+            height: 1.35rem;
+            padding: 0;
+        }
+
+        .title-link-btn svg {
+            display: block;
+            width: 0.72rem;
+            height: 0.72rem;
+        }
+
+        .title-link-btn:hover {
+            background: #f3f0e8;
+        }
+
         .company {
             font-weight: 650;
             margin-top: 0.15rem;
@@ -540,52 +575,130 @@
             font-weight: 650;
         }
 
-        .projects-header {
+        .projects {
+            background: var(--cream);
+        }
+
+        .projects .projects-container {
+            max-width: 1040px;
+            margin: 0 auto;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .bench {
+            margin-top: 3.5rem;
+        }
+
+        .bench-label {
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #1c2b1f;
+            margin-bottom: 0.7rem;
+        }
+
+        .bench-row {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
+            align-items: flex-end;
             gap: 1rem;
-            margin-bottom: 0.4rem;
         }
 
-        .projects-header h2 {
-            margin-bottom: 0;
+        .bench-main {
+            flex: 1;
+            min-width: 0;
         }
 
-        .projects-toggle {
-            display: flex;
-            gap: 0.5rem;
+        .gym-prop {
+            flex: 0 0 auto;
+            width: 124px;
+            height: auto;
+            margin-bottom: 18px;
+            overflow: visible;
         }
 
-        .toggle-btn {
-            font-family: 'Source Sans 3', sans-serif;
-            font-size: 0.95rem;
-            background: #fff;
-            color: var(--ink);
-            border: 1px solid #d9d3c7;
-            border-radius: 8px;
-            padding: 0.45rem 0.9rem;
-            box-shadow: none;
-            cursor: pointer;
-        }
-
-        .toggle-btn.active {
-            background: var(--ink);
-            color: #fff;
-            border-color: var(--ink);
-        }
-
-        .additional-projects {
-            display: none;
-            grid-column: 1 / -1;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.2rem;
-        }
-
-        .additional-projects.show {
+        .bench-seat {
             display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.6rem;
+            align-items: end;
+            padding: 0 0.9rem;
         }
+
+        .bench-card {
+            display: block;
+            width: 100%;
+            background: var(--card);
+            border: 3px solid var(--ink);
+            border-bottom: none;
+            border-radius: 16px 16px 0 0;
+            padding: 0.85rem 0.9rem;
+            font-family: inherit;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            box-shadow: 3px 0 0 var(--ink);
+        }
+
+        .bench-hint {
+            display: inline-block;
+            margin-top: 0.15rem;
+            font-weight: 700;
+            color: #1f5fa8;
+        }
+
+        .bench-details {
+            display: none;
+            margin-top: 0.35rem;
+        }
+
+        .bench-card.open .bench-details {
+            display: block;
+        }
+
+        .bench-card.open .bench-hint {
+            display: none;
+        }
+
+        .bench-card .project-title {
+            font-size: 1rem;
+            font-weight: 650;
+        }
+
+        .bench-card .project-tech {
+            font-size: 0.8rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .bench-base {
+            position: relative;
+            height: 28px;
+            margin-bottom: 52px;
+            background: #1f5fa8;
+            border: 3px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .bench-base::before,
+        .bench-base::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            width: 16px;
+            height: 46px;
+            background: #9aa5a0;
+            border: 3px solid var(--ink);
+            border-top: none;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .bench-base::before { left: 9%; }
+        .bench-base::after { right: 9%; }
 
         .project-title {
             margin-bottom: 0.35rem;
@@ -791,8 +904,36 @@
                 white-space: normal;
             }
 
-            .projects-header {
+            .projects .projects-container {
+                grid-template-columns: 1fr;
+            }
+
+            .bench-row {
+                flex-wrap: wrap;
                 justify-content: center;
+                gap: 0.8rem;
+            }
+
+            .bench-main {
+                flex: 1 0 100%;
+            }
+
+            .gym-prop {
+                width: 96px;
+                margin-bottom: 0;
+                order: 1;
+            }
+
+            .bench-seat {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 0;
+            }
+
+            .bench-card {
+                flex: 0 0 72%;
+                scroll-snap-align: start;
             }
 
             .ability-row {
@@ -880,11 +1021,21 @@
                 <div class="hit-call" id="hit-call">See accomplishments by hitting the ball</div>
             </div>
             <svg class="racquet" id="racquet" viewBox="0 0 220 280" aria-hidden="true">
-                <ellipse cx="110" cy="92" rx="78" ry="86" fill="#fffdf6" stroke="#1c2b1f" stroke-width="8"/>
-                <ellipse cx="110" cy="92" rx="62" ry="70" fill="none" stroke="#3eae45" stroke-width="6"/>
-                <path d="M58 40h104M58 68h104M58 96h104M58 124h104M70 22v140M98 18v148M126 18v148M154 22v140" stroke="#1c2b1f" stroke-width="3"/>
-                <rect x="96" y="168" width="28" height="86" rx="12" fill="#f07a3a" stroke="#1c2b1f" stroke-width="8"/>
-                <path d="M100 190h20M100 208h20M100 226h20" stroke="#1c2b1f" stroke-width="3"/>
+                <defs>
+                    <clipPath id="racquet-strings">
+                        <ellipse cx="110" cy="84" rx="45" ry="55"/>
+                    </clipPath>
+                </defs>
+                <path d="M96 150 h28 v62 c0 8 -5 12 -14 12 s-14 -4 -14 -12 z" fill="#8a4b30" stroke="#1c2b1f" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M99 164h22M99 176h22M99 188h22M99 200h22" stroke="#6a3822" stroke-width="2" stroke-linecap="round"/>
+                <rect x="97" y="210" width="26" height="8" rx="3" fill="#f0e2c4" stroke="#1c2b1f" stroke-width="3"/>
+                <ellipse cx="110" cy="84" rx="60" ry="72" fill="#e2b36a" stroke="#1c2b1f" stroke-width="4.5"/>
+                <ellipse cx="110" cy="84" rx="53" ry="64" fill="none" stroke="#c4924a" stroke-width="2"/>
+                <ellipse cx="110" cy="84" rx="45" ry="55" fill="#f7f2e8" stroke="#1c2b1f" stroke-width="2.4"/>
+                <g clip-path="url(#racquet-strings)" stroke="#c9c0ae" stroke-width="1.7">
+                    <path d="M80 28v114M90 26v118M100 24v120M110 24v120M120 24v120M130 26v118M140 28v114"/>
+                    <path d="M64 46h92M62 58h96M60 70h100M60 84h100M60 98h100M62 110h96M64 122h92"/>
+                </g>
             </svg>
         </div>
     </section>
@@ -1016,7 +1167,7 @@
                 <div class="job-card">
                     <div class="job-header">
                         <div>
-                            <div class="job-title"><a href="https://ragifyapp.com/" target="_blank">Founder &amp; Software Engineer</a></div>
+                            <div class="job-title title-with-link"><span>Founder &amp; Software Engineer</span><a class="title-link-btn" href="https://ragifyapp.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Ragify"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.4H3.6A1.6 1.6 0 0 0 2 5v7.4A1.6 1.6 0 0 0 3.6 14h7.4A1.6 1.6 0 0 0 12.6 12.4V9.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.2 2.4H14v4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.6 2.8 7.2 9.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></div>
                             <div class="company">Ragify · Dallas, TX</div>
                         </div>
                         <div class="job-period">May 2026 – Present</div>
@@ -1075,7 +1226,7 @@
                 <div class="job-card">
                     <div class="job-header">
                         <div>
-                            <div class="job-title"><a href="https://arxiv.org/pdf/2607.16229" target="_blank">Machine Learning Research Assistant</a></div>
+                            <div class="job-title title-with-link"><span>Machine Learning Research Assistant</span><a class="title-link-btn" href="https://arxiv.org/pdf/2607.16229" target="_blank" rel="noopener noreferrer" aria-label="Open FinBench paper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.4H3.6A1.6 1.6 0 0 0 2 5v7.4A1.6 1.6 0 0 0 3.6 14h7.4A1.6 1.6 0 0 0 12.6 12.4V9.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.2 2.4H14v4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.6 2.8 7.2 9.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></div>
                             <div class="company">HUMAIN Lab (Advisor: Dr. Leqi Liu) · Austin, TX</div>
                         </div>
                         <div class="job-period">Sep. 2025 – Feb. 2026</div>
@@ -1092,23 +1243,12 @@
 
     <section id="projects" class="projects">
         <div class="container">
-            <div class="projects-header">
-                <h2>Featured Projects</h2>
-                <div class="projects-toggle">
-                    <button class="toggle-btn active" type="button" onclick="toggleProjects('featured')">Featured</button>
-                    <button class="toggle-btn" type="button" onclick="toggleProjects('all')">View All Projects</button>
-                </div>
-            </div>
+            <h2>Featured Projects</h2>
             <div class="projects-container">
                 <div class="project-card">
-                    <div class="project-title"><a href="https://stat-vision-play.vercel.app/" target="_blank">StatOracle – CV Sports Intelligence</a></div>
+                    <div class="project-title title-with-link"><span>StatOracle – CV Sports Intelligence</span><a class="title-link-btn" href="https://stat-vision-play.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open StatOracle"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.4H3.6A1.6 1.6 0 0 0 2 5v7.4A1.6 1.6 0 0 0 3.6 14h7.4A1.6 1.6 0 0 0 12.6 12.4V9.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.2 2.4H14v4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.6 2.8 7.2 9.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></div>
                     <div class="project-tech">C++, Python, AWS, CUDA, OpenCV, YOLO · July 2025 – Jan. 2026</div>
                     <p>Achieved 91% precision, 86% recall, and 40+ FPS on footage from 7+ high-school tennis matches. Automated player and ball detection with a YOLOv11n model trained on 4,000+ annotated frames, using SageMaker Ground Truth, S3, ONNX export, and a C++ and OpenCV inference pipeline.</p>
-                </div>
-                <div class="project-card">
-                    <div class="project-title">DFW Time-Series Weather Forecasting</div>
-                    <div class="project-tech">Python, Pandas, NumPy, Scikit-Learn, Jupyter · May 2026</div>
-                    <p>Built a Ridge Regression model on NOAA historical data from 50+ years for next-day predictions. Implemented a rolling-window backtesting framework with 90-day prediction intervals. Engineered rolling averages and seasonal predictors to reduce MAE to ~5.027.</p>
                 </div>
                 <div class="project-card">
                     <div class="project-title">Tennis Stringing AI Platform</div>
@@ -1120,27 +1260,80 @@
                     <div class="project-tech">Python, JavaScript, HTML/CSS, AWS</div>
                     <p>Implemented a multiprocessing Flask ETL portal to store per-month time-series into SQLite with OAuth Google authentication and an SSL certificate. Built RESTful admin and user APIs supporting CRUD and a JSON endpoint for parameter-level analysis, plus an AJAX frontend with Jinja and dynamic charts, deployed to AWS EC2.</p>
                 </div>
-                <div class="project-card">
-                    <div class="project-title">Weather Prediction with PINNs</div>
-                    <div class="project-tech">Python, PyTorch</div>
-                    <p>Developing a continual learning framework with Physics-Informed Neural Networks to forecast weather. Validating the framework on the Heat Equation, using sparse supervision data to benchmark robustness.</p>
-                </div>
-                <div class="project-card">
-                    <div class="project-title">ExxonMobil Energy AI Hackathon</div>
-                    <div class="project-tech">Python, Jupyter, Google Gemini, OpenAI</div>
-                    <p>Engineered the ML pipeline using random forest and XGBoost models on ExxonMobil data alongside PhD students. Predicted hydraulic fracturing energy usage, achieving an average validation R² of ~75% and MAPE of ~0.1. Secured 4th place in code score.</p>
-                </div>
-                <div class="additional-projects" id="additionalProjects">
-                    <div class="project-card">
+            </div>
+            <div class="bench">
+                <p class="bench-label">Other projects</p>
+                <div class="bench-row">
+                <svg class="gym-prop gym-rack" viewBox="0 0 150 168" aria-hidden="true">
+                    <ellipse cx="75" cy="156" rx="58" ry="8" fill="#e4dfd4"/>
+                    <g stroke="#1c2b1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                        <rect x="22" y="128" width="106" height="12" rx="6" fill="#c9d1cd"/>
+                        <rect x="10" y="112" width="18" height="44" rx="6" fill="#1f5fa8"/>
+                        <rect x="122" y="112" width="18" height="44" rx="6" fill="#1f5fa8"/>
+                        <rect x="30" y="120" width="10" height="28" rx="4" fill="#3eae45"/>
+                        <rect x="110" y="120" width="10" height="28" rx="4" fill="#3eae45"/>
+                        <rect x="30" y="86" width="90" height="12" rx="6" fill="#c9d1cd"/>
+                        <rect x="18" y="72" width="16" height="40" rx="6" fill="#f07a3a"/>
+                        <rect x="116" y="72" width="16" height="40" rx="6" fill="#f07a3a"/>
+                    </g>
+                </svg>
+                <div class="bench-main">
+                <div class="bench-seat">
+                    <button class="bench-card" type="button" aria-expanded="false">
+                        <div class="project-title">DFW Time-Series Weather Forecasting</div>
+                        <span class="bench-hint">Click me</span>
+                        <div class="bench-details">
+                            <div class="project-tech">Python, Pandas, NumPy, Scikit-Learn, Jupyter · May 2026</div>
+                            <p>Built a Ridge Regression model on NOAA historical data from 50+ years for next-day predictions. Implemented a rolling-window backtesting framework with 90-day prediction intervals. Engineered rolling averages and seasonal predictors to reduce MAE to ~5.027.</p>
+                        </div>
+                    </button>
+                    <button class="bench-card" type="button" aria-expanded="false">
+                        <div class="project-title">Weather Prediction with PINNs</div>
+                        <span class="bench-hint">Click me</span>
+                        <div class="bench-details">
+                            <div class="project-tech">Python, PyTorch</div>
+                            <p>Developing a continual learning framework with Physics-Informed Neural Networks to forecast weather. Validating the framework on the Heat Equation, using sparse supervision data to benchmark robustness.</p>
+                        </div>
+                    </button>
+                    <button class="bench-card" type="button" aria-expanded="false">
+                        <div class="project-title">ExxonMobil Energy AI Hackathon</div>
+                        <span class="bench-hint">Click me</span>
+                        <div class="bench-details">
+                            <div class="project-tech">Python, Jupyter, Google Gemini, OpenAI</div>
+                            <p>Engineered the ML pipeline using random forest and XGBoost models on ExxonMobil data alongside PhD students. Predicted hydraulic fracturing energy usage, achieving an average validation R² of ~75% and MAPE of ~0.1. Secured 4th place in code score.</p>
+                        </div>
+                    </button>
+                    <button class="bench-card" type="button" aria-expanded="false">
                         <div class="project-title">DocQuery AI</div>
-                        <div class="project-tech">Python, Streamlit, LangChain</div>
-                        <p>Built an end-to-end RAG application to ingest website and PDF data, convert it with Docling, and split it into chunks for retrieval. Implemented OpenAI embeddings with FAISS, reducing average query-to-response time by 75% compared with keyword search.</p>
-                    </div>
-                    <div class="project-card">
+                        <span class="bench-hint">Click me</span>
+                        <div class="bench-details">
+                            <div class="project-tech">Python, Streamlit, LangChain</div>
+                            <p>Built an end-to-end RAG application to ingest website and PDF data, convert it with Docling, and split it into chunks for retrieval. Implemented OpenAI embeddings with FAISS, reducing average query-to-response time by 75% compared with keyword search.</p>
+                        </div>
+                    </button>
+                    <button class="bench-card" type="button" aria-expanded="false">
                         <div class="project-title">ATP Tour Performance Dashboard</div>
-                        <div class="project-tech">R Shiny, RStudio, Tidyverse</div>
-                        <p>Explored 1,000+ ATP match results and built an interactive R Shiny dashboard for the top 180 tennis players, with Elo rating filters and ggplot2 visualizations.</p>
-                    </div>
+                        <span class="bench-hint">Click me</span>
+                        <div class="bench-details">
+                            <div class="project-tech">R Shiny, RStudio, Tidyverse</div>
+                            <p>Explored 1,000+ ATP match results and built an interactive R Shiny dashboard for the top 180 tennis players, with Elo rating filters and ggplot2 visualizations.</p>
+                        </div>
+                    </button>
+                </div>
+                <div class="bench-base" aria-hidden="true"></div>
+                </div>
+                <svg class="gym-prop gym-weights" viewBox="0 0 150 168" aria-hidden="true">
+                    <ellipse cx="75" cy="156" rx="58" ry="8" fill="#e4dfd4"/>
+                    <g stroke="#1c2b1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                        <rect x="8" y="132" width="70" height="16" rx="6" fill="#1f5fa8"/>
+                        <rect x="16" y="116" width="54" height="16" rx="6" fill="#3eae45"/>
+                        <rect x="24" y="100" width="38" height="16" rx="6" fill="#f07a3a"/>
+                        <path d="M96 86 Q96 52 118 52 Q140 52 140 86" fill="none" stroke-width="10"/>
+                        <path d="M96 86 Q96 52 118 52 Q140 52 140 86" fill="none" stroke="#c9d1cd" stroke-width="4"/>
+                        <path d="M86 148 Q80 96 118 90 Q156 96 150 148 Z" fill="#f07a3a"/>
+                        <circle cx="118" cy="118" r="7" fill="#fffdf6"/>
+                    </g>
+                </svg>
                 </div>
             </div>
         </div>
@@ -1251,7 +1444,7 @@
     <section id="contact" class="contact">
         <div class="container">
             <h2>Let's Connect</h2>
-            <p>I'm always interested in new opportunities, odd projects, and a good conversation about AI or tennis.</p>
+            <p>I'm always interested in new opportunities, odd projects, and a good conversation about AI, stocks, sports, and more.</p>
             <div class="contact-links">
                 <a href="mailto:vinaydev@utexas.edu" class="contact-link">vinaydev@utexas.edu</a>
                 <a href="tel:469-994-8487" class="contact-link">469-994-8487</a>
@@ -1268,6 +1461,13 @@
     </footer>
 
     <script>
+        document.querySelectorAll('.bench-card').forEach((card) => {
+            card.addEventListener('click', () => {
+                const open = card.classList.toggle('open');
+                card.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        });
+
         const menuToggle = document.querySelector('.menu-toggle');
         const navLinks = document.getElementById('nav-links');
 
@@ -1514,15 +1714,6 @@
         }
 
         requestAnimationFrame(stepRally);
-
-        function toggleProjects(view) {
-            const additionalProjects = document.getElementById('additionalProjects');
-            const buttons = document.querySelectorAll('.toggle-btn');
-            const showAll = view === 'all';
-            additionalProjects.classList.toggle('show', showAll);
-            buttons[0].classList.toggle('active', !showAll);
-            buttons[1].classList.toggle('active', showAll);
-        }
     </script>
 </body>
 </html>
