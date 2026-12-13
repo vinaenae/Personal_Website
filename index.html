@@ -692,7 +692,7 @@
 
         .ability-row {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) auto auto;
+            grid-template-columns: minmax(0, 1fr) auto;
             align-items: center;
             gap: 1.2rem;
             padding: 0.95rem 1.2rem;
@@ -738,20 +738,6 @@
         .ability-ball.is-empty {
             opacity: 0.22;
             filter: grayscale(1);
-        }
-
-        .ability-level {
-            min-width: 6.2rem;
-            text-align: right;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #1f5fa8;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .ability-head .ability-level {
-            color: #fff;
         }
 
         @media (max-width: 860px) {
@@ -810,13 +796,8 @@
             }
 
             .ability-row {
-                grid-template-columns: minmax(0, 1fr) auto;
                 gap: 0.8rem;
                 padding: 0.85rem 1rem;
-            }
-
-            .ability-level {
-                display: none;
             }
 
             .ability-ball {
@@ -951,9 +932,7 @@
             <div class="ability-matrix">
                 <div class="ability-row ability-head">
                     <span>Language</span>
-                    <span>Rating</span>
-                    <span class="ability-level">Level</span>
-                </div>
+                    <span>Rating</span>                </div>
                 <div class="ability-row">
                     <div>
                         <h3>Python</h3>
@@ -961,9 +940,7 @@
                     </div>
                     <div class="ability-balls" role="img" aria-label="5 out of 5">
                         <span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span>
-                    </div>
-                    <span class="ability-level">Ace</span>
-                </div>
+                    </div>                </div>
                 <div class="ability-row">
                     <div>
                         <h3>JavaScript / TypeScript</h3>
@@ -971,9 +948,7 @@
                     </div>
                     <div class="ability-balls" role="img" aria-label="5 out of 5">
                         <span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span>
-                    </div>
-                    <span class="ability-level">Ace</span>
-                </div>
+                    </div>                </div>
                 <div class="ability-row">
                     <div>
                         <h3>Java</h3>
@@ -981,9 +956,7 @@
                     </div>
                     <div class="ability-balls" role="img" aria-label="5 out of 5">
                         <span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span>
-                    </div>
-                    <span class="ability-level">Ace</span>
-                </div>
+                    </div>                </div>
                 <div class="ability-row">
                     <div>
                         <h3>SQL</h3>
@@ -991,9 +964,7 @@
                     </div>
                     <div class="ability-balls" role="img" aria-label="5 out of 5">
                         <span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span>
-                    </div>
-                    <span class="ability-level">Ace</span>
-                </div>
+                    </div>                </div>
                 <div class="ability-row">
                     <div>
                         <h3>C++</h3>
@@ -1001,9 +972,7 @@
                     </div>
                     <div class="ability-balls" role="img" aria-label="5 out of 5">
                         <span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span>
-                    </div>
-                    <span class="ability-level">Ace</span>
-                </div>
+                    </div>                </div>
                 <div class="ability-row">
                     <div>
                         <h3>R</h3>
@@ -1011,9 +980,7 @@
                     </div>
                     <div class="ability-balls" role="img" aria-label="5 out of 5">
                         <span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span>
-                    </div>
-                    <span class="ability-level">Ace</span>
-                </div>
+                    </div>                </div>
                 <div class="ability-row">
                     <div>
                         <h3>Go (Golang)</h3>
@@ -1021,9 +988,7 @@
                     </div>
                     <div class="ability-balls" role="img" aria-label="4 out of 5">
                         <span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball"></span><span class="ability-ball is-empty"></span>
-                    </div>
-                    <span class="ability-level">Advantage</span>
-                </div>
+                    </div>                </div>
             </div>
         </div>
     </section>
