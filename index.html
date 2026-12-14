@@ -333,25 +333,111 @@
 
         .hit-readout {
             position: absolute;
-            top: 14px;
-            left: 16px;
-            z-index: 3;
+            top: 18px;
+            left: 12px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .scorecard {
+            position: relative;
+            width: 196px;
+            padding-top: 8px;
+        }
+
+        .scorecard-rail {
+            height: 10px;
+            margin: 0 8px;
+            background: #d7dde2;
+            border: 3px solid var(--ink);
+            border-radius: 8px;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .scorecard-hang {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            padding: 0 10px;
+            perspective: 420px;
+        }
+
+        .flip-card {
+            position: relative;
+            background: #fffdf6;
+            border: 3px solid var(--ink);
+            border-radius: 6px;
+            box-shadow: 3px 3px 0 var(--ink);
+            transform-origin: top center;
+        }
+
+        .flip-card::before,
+        .flip-card::after {
+            content: "";
+            position: absolute;
+            top: -13px;
+            width: 10px;
+            height: 16px;
+            border: 3px solid var(--ink);
+            border-radius: 8px;
+            background: #eef2f4;
+            z-index: 1;
+        }
+
+        .flip-card::before { left: 8px; }
+        .flip-card::after { right: 8px; }
+
+        .flip-card-tag {
+            width: 42px;
+            min-height: 78px;
+            margin-top: 8px;
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
-            pointer-events: none;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            background: #1f5fa8;
+            color: #fff;
+        }
+
+        .flip-card-tag span {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .flip-card-tag strong {
+            font-size: 1.35rem;
+            line-height: 1;
+        }
+
+        .flip-card-award {
+            flex: 1;
+            min-height: 92px;
+            margin-top: 8px;
+            padding: 0.45rem 0.4rem 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .flip-card-award.flip {
+            animation: score-flip 0.45s ease;
+        }
+
+        @keyframes score-flip {
+            0% { transform: rotateX(0deg); }
+            45% { transform: rotateX(-75deg); }
+            100% { transform: rotateX(0deg); }
         }
 
         .hit-call {
             font-family: 'Source Sans 3', sans-serif;
-            font-weight: 600;
-            background: var(--card);
-            border: 3px solid var(--ink);
-            border-radius: 16px;
-            padding: 0.35rem 0.75rem;
-            box-shadow: 3px 3px 0 var(--ink);
-            width: fit-content;
-            max-width: min(440px, 78vw);
+            font-weight: 700;
+            font-size: 0.78rem;
+            line-height: 1.2;
+            text-align: center;
+            color: var(--ink);
             white-space: pre-line;
         }
 
@@ -882,6 +968,18 @@
                 height: 280px;
             }
 
+            .scorecard {
+                width: 158px;
+            }
+
+            .flip-card-award {
+                min-height: 78px;
+            }
+
+            .hit-call {
+                font-size: 0.7rem;
+            }
+
             .hero-heading {
                 align-items: flex-start;
                 gap: 1rem;
@@ -950,6 +1048,7 @@
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .hit-pop { animation: none; }
+            .flip-card-award.flip { animation: none; }
             .job-card:hover,
             .project-card:hover,
             .club-card:hover,
@@ -1018,7 +1117,18 @@
                 <circle cx="60" cy="110" r="4" fill="#fff"/>
             </svg>
             <div class="hit-readout">
-                <div class="hit-call" id="hit-call">See accomplishments by hitting the ball</div>
+                <div class="scorecard" aria-live="polite">
+                    <div class="scorecard-rail" aria-hidden="true"></div>
+                    <div class="scorecard-hang">
+                        <div class="flip-card flip-card-tag" aria-hidden="true">
+                            <span>HIT</span>
+                            <strong id="score-hits">0</strong>
+                        </div>
+                        <div class="flip-card flip-card-award" id="score-award-card">
+                            <div class="hit-call" id="hit-call">See accomplishments by hitting the ball</div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <svg class="racquet" id="racquet" viewBox="0 0 220 280" aria-hidden="true">
                 <defs>
@@ -1495,7 +1605,9 @@
             'Varsity Tennis UIL Mixed Doubles State Alternate',
             'Varsity Tennis Knights Shield Award',
             '5AAAA Varsity Team Tennis Fall Champion',
-            'Top 4 Finalist SONY Aitrios Hackathon'
+            'Top 4 Finalist SONY Aitrios Hackathon',
+            "UT Austin IM Tennis Champion, Men's Doubles",
+            'Founded Ragify with over 350+ active users'
         ];
         const rally = {
             rx: 150,
@@ -1519,6 +1631,11 @@
         function showHit(text, x, y) {
             const label = awardLabel(text);
             callEl.textContent = label;
+            document.getElementById('score-hits').textContent = String(rally.hits);
+            const awardCard = document.getElementById('score-award-card');
+            awardCard.classList.remove('flip');
+            void awardCard.offsetWidth;
+            awardCard.classList.add('flip');
             const pop = document.createElement('div');
             pop.className = 'hit-pop';
             pop.textContent = label;
